@@ -1,11 +1,12 @@
-# ⚽ FootValue-AI
+# ⚽ Footballer Market Value Predictor
 
-**A machine learning application that estimates football player market values using season-level performance statistics.**
+A **statistics-based machine learning project** that predicts a football player's market value (€) using their on-field performance statistics from a single season, along with age, playing time, and league context.
 
-FootValue-AI predicts a player's estimated market value in euros based on their on-field performance and player context.
+The model relies on football performance data and contextual features rather than previous market values, transfer fees, or manually assigned player ratings. Separate models are used for attackers, midfielders, and defenders. Goalkeepers are not included.
 
 ## Features
 
+- Predicts estimated player market value in euros.
 - Separate prediction models for attackers, midfielders and defenders.
 - Uses position-specific football statistics, including goals, assists, expected goals, passing, tackling and defensive contributions.
 - Considers age, playing time, league and league ranking.
@@ -13,47 +14,117 @@ FootValue-AI predicts a player's estimated market value in euros based on their 
 
 ## Tech Stack
 
-- Python
-- Pandas and NumPy
-- Scikit-learn
-- Streamlit
-- Joblib
-- Pyreadr
+- Python – Core programming language
+- Pandas & NumPy – Data processing
+- Scikit-learn – Machine learning
+- Joblib – Saving and loading trained models
+- Streamlit – Web application
 
 ## Model
 
-The project uses three position-specific **Gradient Boosting Regressors** trained on historical football statistics and Transfermarkt market valuations.
+The project uses **Gradient Boosting Regressors** to predict player market values.
 
-The target market value is log-transformed during training, and predictions are converted back into euros.
+Gradient Boosting builds an ensemble of decision trees sequentially, with each new tree attempting to correct errors made by the previous ones. It was chosen because it can capture non-linear relationships between player statistics and market value.
 
-Previous market value is not used as a prediction feature. The model focuses on season-level performance statistics and player context.
+Three separate models are trained:
+- Attacker Model
+- Midfielder Model
+- Defender Model
+
+This allows each model to focus on statistics relevant to its position rather than applying the same features to every player.
+
+## Feature Engineering
+
+Several steps are used to prepare the input data:
+
+- **Per-90 statistics:** Counting statistics are converted into per-90-minute values to make comparisons between players with different playing times fairer.
+- **Playing time:** Minutes played are represented as a share of the available league minutes. This helps the model account for a player's involvement and potential importance within the team, as players who feature more regularly are generally more established and trusted by their clubs. 
+- **League encoding:** One-hot encoding represents league information through binary indicator columns, with Ligue 1 as the reference category. This helps the model account for differences in market-value patterns between leagues, as players in leagues such as the Premier League can have different market valuations due to differences in financial strength and market conditions.
+- **Club ranking:** A normalized league-position percentile represents the club's standing within its domestic league, allowing the model to account for differences in club performance.
+- **Target transformation:** Market values are log-transformed during training to help the model handle the wide range of player valuations.
+
+## Important Features
+
+The models use position-specific football statistics.
+
+**Attackers**
+
+- Non-penalty goals and expected goals (npxG)
+- Assists and expected assisted goals (xAG)
+- Shots and shots on target
+- Key passes
+- Successful take-ons
+- Touches in the opposition penalty area
+- Successful crosses
+- Fouls drawn
+
+**Midfielders**
+
+- Non-penalty goals and assists
+- Expected assisted goals (xAG)
+- Key passes
+- Completed passes
+- Accurate long balls
+- Touches in the opposition penalty area
+- Pass completion percentage
+- Tackles and interceptions
+- Recoveries
+- Passes into the penalty area
+
+**Defenders**
+
+- Tackles won and interceptions
+- Clearances and blocks
+- Aerial duel win percentage
+- Completed passes
+- Accurate long balls
+- Pass completion percentage
+- Successful crosses
+- Times dribbled past
+- Recoveries
+- xG conceded per 90 while the player is on the pitch (onxGA/90)
+
+## Data Leakage Prevention and Validation
+
+To evaluate how the models perform on unseen seasons, a chronological train-test split is used.
+
+- **Training data:** Seasons ending from 2018 to 2022.
+- **Testing data:** Seasons ending in 2023 and 2024.
+
+This approach ensures that the test seasons come after the training seasons, providing a more realistic evaluation of predictions on future data.
+
+GroupKFold cross-validation, grouped by player, is also used to reduce the possibility of the same player's records appearing in both training and validation folds.
+
+Previous market value is not used as a model input. The models rely on player performance and other contextual features.
 
 ## Model Evaluation
 
-A chronological train-test split is used to evaluate performance:
+The following metrics are used:
 
-- **Training seasons:** 2017–18 to 2021–22
-- **Testing seasons:** 2022–23 and 2023–24
+- **R² Score:** Measures how well the model explains the variation in market values. A higher score indicates a better fit.
+- **Median Absolute Percentage Error (Median APE):** Measures the median percentage difference between predicted and actual market values. Lower is better.
+- **Within 30%:** Measures the percentage of predictions that fall within 30% of the actual market value. Higher is better.
 
-Evaluation metrics include R², Median Absolute Percentage Error (Median APE), and the percentage of predictions within 30% of actual market value.
+R² is calculated on the log-transformed target, while percentage-based error metrics are calculated using the original market values.
 
 ## Data Sources
 
 - [FBref](https://fbref.com/) – Football performance statistics.
 - [Transfermarkt](https://www.transfermarkt.com/) – Historical player market valuations.
+- League standings: Club positions used to calculate league ranking.
 
 ## Run Locally
 
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/YOUR_USERNAME/FootValue-AI.git
+   git clone https://github.com/soh4n.66/footballer-market-value-predictor.git
    ```
 
 2. Navigate to the project folder:
 
    ```bash
-   cd FootValue-AI
+   cd footballer-market-value-predictor
    ```
 
 3. Install dependencies:
@@ -76,4 +147,4 @@ The current training dataset covers seasons ending 2018–2024. The 2024–25 se
 
 ---
 
-**FootValue-AI** — Exploring the relationship between football performance and player market value using machine learning.
+**Built as a machine learning project exploring the relationship between football performance and player market value.**
