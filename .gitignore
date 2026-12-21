@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store
+
+data/*.rds
+data/ot/
+kaggle/
+
+backup_before_fix/
+replacement_check/
+check.py
+checkreplacement.py
