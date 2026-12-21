@@ -12,6 +12,13 @@ The model relies on football performance data and contextual features rather tha
 - Considers age, playing time, league and league ranking.
 - Interactive web application built with Streamlit.
 
+## Supported Leagues
+- Premier League(England)
+- La Liga(Spain)
+- Bundesliga(Germany)
+- Serie A(Italy)
+- Ligue 1(France)
+
 ## Tech Stack
 
 - **Python** – Core programming language
