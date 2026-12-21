@@ -44,7 +44,7 @@ Several steps are used to prepare the input data:
 - **Club ranking:** A normalized league-position percentile represents the club's standing within its domestic league, allowing the model to account for differences in club performance.
 - **Target transformation:** Market values are log-transformed during training to help the model handle the wide range of player valuations.
 
-## Important Features
+## Statistics used by position
 
 The models use position-specific football statistics.
 
@@ -94,7 +94,7 @@ To evaluate how the models perform on unseen seasons, a chronological train-test
 
 This approach ensures that the test seasons come after the training seasons, providing a more realistic evaluation of predictions on future data.
 
-GroupKFold cross-validation, grouped by player, is also used to reduce the possibility of the same player's records appearing in both training and validation folds.
+**GroupKFold Cross-Validation:** Five-fold GroupKFold cross-validation is used, grouping records by player so that all seasons belonging to the same player remain in the same fold. In each iteration, the model is trained on four folds and validated on the remaining fold. This prevents player records from appearing in both training and validation sets, providing a more reliable assessment of how well the model generalizes to unseen players.
 
 Previous market value is not used as a model input. The models rely on player performance and other contextual features.
 
@@ -107,6 +107,18 @@ The following metrics are used:
 - **Within 30%:** Measures the percentage of predictions that fall within 30% of the actual market value. Higher is better.
 
 R² is calculated on the log-transformed target, while percentage-based error metrics are calculated using the original market values.
+
+## Model Performance Results
+
+The following results are obtained using a chronological test set containing player records from seasons ending in 2023 and 2024, across all five supported leagues.
+
+| Model | Test Samples | R² Score | Median APE | Within 30% |
+|---|---:|---:|---:|---:|
+| Attacker | 808 | 0.744 | 37.9% | 40.1% |
+| Midfielder | 1,122 | 0.723 | 37.9% | 40.5% |
+| Defender | 1,414 | 0.682 | 39.9% | 36.4% |
+
+These metrics evaluate the models on seasons that were not included in their chronological training data. R² is calculated on the log-transformed market values, while Median APE and Within 30% are calculated using the original market values.
 
 ## Data Sources
 
