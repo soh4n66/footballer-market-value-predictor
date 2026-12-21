@@ -14,11 +14,12 @@ The model relies on football performance data and contextual features rather tha
 
 ## Tech Stack
 
-- Python – Core programming language
-- Pandas & NumPy – Data processing
-- Scikit-learn – Machine learning
-- Joblib – Saving and loading trained models
-- Streamlit – Web application
+- **Python** – Core programming language
+- **Pandas & NumPy** – Data processing
+- **Scikit-learn** – Machine learning
+- **Joblib** – Saving and loading trained models
+- **Streamlit** – Web application
+- **Pyreadr** – Reading R data files (.rds)
 
 ## Model
 
@@ -118,7 +119,7 @@ R² is calculated on the log-transformed target, while percentage-based error me
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/soh4n.66/footballer-market-value-predictor.git
+   git clone https://github.com/soh4n66/footballer-market-value-predictor.git
    ```
 
 2. Navigate to the project folder:
