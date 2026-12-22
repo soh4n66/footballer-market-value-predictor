@@ -4,6 +4,8 @@ A **statistics-based machine learning project** that predicts a football player'
 
 The model relies on football performance data and contextual features rather than previous market values, transfer fees, or manually assigned player ratings. Separate models are used for attackers, midfielders, and defenders. Goalkeepers are not included.
 
+🔗 **[Try the live app](https://footvalue-ai.streamlit.app)**
+
 ## Features
 
 - Predicts estimated player market value in euros.
