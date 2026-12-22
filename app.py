@@ -215,7 +215,7 @@ if position == "Attacker":
         per90_input("Key Passes", "kp")
         per90_input("Successful Take-Ons", "succ")
         per90_input("Touches in Attacking Penalty Area", "attpen")
-        per90_input("Successful crosses", "crspa")
+        per90_input("Crosses into penalty area", "crspa")
         per90_input("Fouls drawn", "fld")
 
 
@@ -259,7 +259,7 @@ elif position == "Defender":
     with col2:
         per90_input("Accurate Long balls", "long")
         percentage_input("Pass Completion Percentage", "cmp")
-        per90_input("Succesful crosses", "crspa")
+        per90_input("Crosses into penalty area", "crspa")
         per90_input("Dribbled Past", "dpast")
         per90_input("Ball Recoveries", "recov")
         per90_input("xG conceded while on pitch", "onxga90")
@@ -342,3 +342,5 @@ if st.button("Predict Market Value", type="primary"):
             f"Player: {player_name if player_name else 'Unnamed player'}"
             f" | Position: {position}"
         )
+
+        st.caption("Estimates reflect 2023–24 market conditions and do not account for recent market inflation.")
