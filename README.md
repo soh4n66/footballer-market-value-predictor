@@ -67,7 +67,7 @@ The models use position-specific football statistics.
 - Key passes
 - Successful take-ons
 - Touches in the opposition penalty area
-- Successful crosses
+- Crosses into penalty area
 - Fouls drawn
 
 **Midfielders**
@@ -91,7 +91,7 @@ The models use position-specific football statistics.
 - Completed passes
 - Accurate long balls
 - Pass completion percentage
-- Successful crosses
+- Crosses into penalty area
 - Times dribbled past
 - Recoveries
 - xG conceded per 90 while the player is on the pitch (onxGA/90)
@@ -167,7 +167,7 @@ These metrics evaluate the models on seasons that were not included in their chr
 
 Market values are influenced by factors beyond on-field performance, including contract length, reputation, injuries and transfer demand. Since these factors are not directly modelled, predictions should be treated as estimates rather than official valuations.
 
-The current training dataset covers seasons ending 2018–2024. The 2024–25 season was excluded due to data consistency issues.
+The current training dataset covers seasons ending 2018–2024. The 2024–25 season was excluded due to data consistency issues. As a result, the estimates reflect 23-24 market conditions and do not account for the recent market inflation.
 
 ---
 
