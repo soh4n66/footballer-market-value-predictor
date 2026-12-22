@@ -6,6 +6,8 @@ The model relies on football performance data and contextual features rather tha
 
 🔗 **[Try the live app](https://footvalue-ai.streamlit.app)**
 
+![FootValue AI app screenshot](footvalue-ai.png)
+
 ## Features
 
 - Predicts estimated player market value in euros.
