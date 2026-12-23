@@ -138,6 +138,8 @@ These metrics evaluate the models on seasons that were not included in their chr
 Each prediction in the app comes with a SHAP (SHapley Additive exPlanations) chart. It shows how much each statistic pushed the estimate above or below that of a typical player in the training data. League and season are combined into a single factor, and the chart shows the largest effects first.
 Because the model works on log values, effects are shown as percentage changes, and they multiply rather than add up to the final estimate.
 
+![SHAP Explainations](SHAP.png)
+
 ## Data Sources
 
 - [FBref](https://fbref.com/) – Football performance statistics.
