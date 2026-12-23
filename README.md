@@ -1,4 +1,4 @@
-# ⚽ Footballer Market Value Predictor
+# ⚽ xValue - Footballer Market Value Predictor
 
 A statistics-based machine learning project that predicts a football player's market value (€) using their on-field performance statistics from a single season, along with age, playing time, and league context.
 
