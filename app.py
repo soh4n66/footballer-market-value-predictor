@@ -9,7 +9,7 @@ import shap
 # PAGE CONFIGURATION
 # -----------------------------
 st.set_page_config(
-    page_title="FootValue AI",
+    page_title="xValue",
     page_icon="⚽",
     layout="wide"
 )
@@ -17,7 +17,7 @@ st.set_page_config(
 # -----------------------------
 # PAGE HEADER
 # -----------------------------
-st.title("⚽ FootValue AI")
+st.title("⚽ xValue")
 st.subheader("Football Player Market Value Estimator")
 
 st.write(
@@ -54,7 +54,7 @@ except Exception as e:
     st.error(f"Could not load models: {e}")
     st.stop()
 
-st.info("Your FootValue AI models are ready.")
+st.info("Your xValue models are ready.")
 
 @st.cache_resource
 def load_explainers(_models):
