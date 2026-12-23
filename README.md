@@ -14,6 +14,7 @@ The model relies on football performance data and contextual features rather tha
 - Separate prediction models for attackers, midfielders and defenders.
 - Uses position-specific football statistics, including goals, assists, expected goals, passing, tackling and defensive contributions.
 - Considers age, playing time, league and league ranking.
+- SHAP explanations that show which statistics raised or lowered each estimate.
 - Interactive web application built with Streamlit.
 
 ## Supported Leagues
@@ -31,6 +32,7 @@ The model relies on football performance data and contextual features rather tha
 - **Joblib** – Saving and loading trained models
 - **Streamlit** – Web application
 - **Pyreadr** – Reading R data files (.rds)
+- **SHAP** – Explaining individual predictions
 
 ## Model
 
@@ -130,6 +132,11 @@ The following results are obtained using a chronological test set containing pla
 | Defender | 1,414 | 0.682 | 39.9% | 36.4% |
 
 These metrics evaluate the models on seasons that were not included in their chronological training data. R² is calculated on the log-transformed market values, while Median APE and Within 30% are calculated using the original market values.
+
+## Explainability
+
+Each prediction in the app comes with a SHAP (SHapley Additive exPlanations) chart. It shows how much each statistic pushed the estimate above or below that of a typical player in the training data. League and season are combined into a single factor, and the chart shows the largest effects first.
+Because the model works on log values, effects are shown as percentage changes, and they multiply rather than add up to the final estimate.
 
 ## Data Sources
 
