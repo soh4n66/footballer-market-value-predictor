@@ -3,6 +3,7 @@ import pandas as pd
 import numpy as np
 import joblib
 import os
+import shap
 
 # -----------------------------
 # PAGE CONFIGURATION
@@ -55,6 +56,41 @@ except Exception as e:
 
 st.info("Your FootValue AI models are ready.")
 
+@st.cache_resource
+def load_explainers(_models):
+    return {pos: shap.TreeExplainer(d["model"]) for pos, d in _models.items()}
+
+explainers = load_explainers(models)
+
+FEATURE_LABELS = {
+    "age_": "Age", "min_share": "Share of available minutes", "rank_pct": "Club league position",
+    "npg": "Non-penalty goals", "npxg": "Non-penalty xG", "ast": "Assists", "xag": "xAG",
+    "sh": "Shots", "sot": "Shots on target", "kp": "Key passes", "succ": "Successful take-ons",
+    "attpen": "Touches in penalty area", "crspa": "Crosses into penalty area", "fld": "Fouls drawn",
+    "cmp90": "Passes completed", "long": "Accurate long balls", "cmp": "Pass completion %",
+    "tklint": "Tackles + interceptions", "recov": "Ball recoveries", "ppa": "Passes into penalty area",
+    "tklw": "Tackles won", "int": "Interceptions", "clr": "Clearances", "blk": "Blocks",
+    "aer": "Aerial duel win %", "dpast": "Times dribbled past", "onxga90": "xG conceded on pitch",
+}
+CONTEXT_FEATURES = {"c_pl", "c_ll", "c_sa", "c_bl", "year"}
+
+def build_explanation(explainer, input_df, top_n=10):
+    shap_vals = explainer.shap_values(input_df)[0]
+    contrib = {}
+    for feat, s in zip(input_df.columns, shap_vals):
+        if feat in CONTEXT_FEATURES:
+            key = "League and season"
+        else:
+            key = f"{FEATURE_LABELS.get(feat, feat)} ({input_df.iloc[0][feat]:.2f})"
+        contrib[key] = contrib.get(key, 0.0) + float(s)
+    items = sorted(contrib.items(), key=lambda kv: abs(kv[1]), reverse=True)
+    top, rest = items[:top_n], items[top_n:]
+    if rest:
+        top.append(("All other factors", sum(v for _, v in rest)))
+    return pd.DataFrame({
+        "Factor": [k for k, _ in top],
+        "Effect on value (%)": [(np.exp(v) - 1) * 100 for _, v in top],
+    })
 
 # -----------------------------
 # PLAYER INFORMATION
@@ -215,7 +251,7 @@ if position == "Attacker":
         per90_input("Key Passes", "kp")
         per90_input("Successful Take-Ons", "succ")
         per90_input("Touches in Attacking Penalty Area", "attpen")
-        per90_input("Crosses into penalty area", "crspa")
+        per90_input("Successful crosses", "crspa")
         per90_input("Fouls drawn", "fld")
 
 
@@ -259,7 +295,7 @@ elif position == "Defender":
     with col2:
         per90_input("Accurate Long balls", "long")
         percentage_input("Pass Completion Percentage", "cmp")
-        per90_input("Crosses into penalty area", "crspa")
+        per90_input("Succesful crosses", "crspa")
         per90_input("Dribbled Past", "dpast")
         per90_input("Ball Recoveries", "recov")
         per90_input("xG conceded while on pitch", "onxga90")
@@ -343,4 +379,15 @@ if st.button("Predict Market Value", type="primary"):
             f" | Position: {position}"
         )
 
-        st.caption("Estimates reflect 2023–24 market conditions and do not account for recent market inflation.")
+                # SHAP explanation
+        st.subheader("Why this estimate?")
+        explainer = explainers[position.lower()]
+        exp_df = build_explanation(explainer, input_df)
+        baseline = float(np.exp(np.ravel(explainer.expected_value)[0]) * 1_000_000)
+
+        st.caption(
+            f"Starting point: about €{baseline:,.0f}, a typical player in the training data. "
+            "Each bar shows how much a factor raised (+) or lowered (−) the estimate. "
+            "Effects multiply rather than add, so the bars don't sum exactly to the final value."
+        )
+        st.bar_chart(exp_df.set_index("Factor"), horizontal=True, sort=False)
